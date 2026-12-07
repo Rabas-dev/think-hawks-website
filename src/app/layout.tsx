@@ -5,26 +5,8 @@ import "./globals.css";
 import { TawkChat } from "@/components/ui/TawkChat";
 import { CookieNotice } from "@/components/ui/CookieNotice";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Think Hawks",
-  description:
-    "Premium digital marketing agency in Lahore offering SEO, social media marketing, web development, branding, and paid advertising.",
-  url: "https://thinkhawks.com",
-  email: "info@thinkhawks.com",
-  telephone: ["+1-936-930-0119", "+92-328-458-0621"],
-  image: "https://thinkhawks.com/icon.png",
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Al Hafeez Shopping Mall, Gulberg III",
-    addressLocality: "Lahore",
-    addressCountry: "PK",
-  },
-  sameAs: ["https://linkedin.com/company/thinkhawks"],
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_OG_IMAGE, organizationGraphJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -41,38 +23,50 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Think Hawks | Digital Marketing Agency in Lahore",
-    template: "%s | Think Hawks",
+    default: "Think Hawks | Digital Marketing & E-commerce Agency in Lahore",
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Think Hawks is a premium digital marketing agency in Lahore, Pakistan. We offer SEO, social media marketing, web development, branding, Google Ads, and more. Helping businesses dominate the digital landscape.",
+    "Think Hawks is a full-service digital marketing, SEO, web development, and e-commerce growth agency in Lahore, Pakistan serving brands locally and worldwide.",
   keywords: [
-    "digital marketing agency",
-    "SEO agency Lahore",
-    "social media marketing",
-    "web development",
-    "Google Ads",
-    "Facebook Ads",
-    "branding agency",
+    "digital marketing agency Lahore",
+    "SEO agency Pakistan",
+    "Shopify development Pakistan",
+    "e-commerce growth agency",
+    "social media marketing Lahore",
+    "Google Ads management",
+    "web development Lahore",
     "Think Hawks",
-    "digital agency Pakistan",
   ],
-  authors: [{ name: "Think Hawks" }],
-  creator: "Think Hawks",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://thinkhawks.com",
-    siteName: "Think Hawks",
-    title: "Think Hawks | Dominate the Digital Sky",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Think Hawks | Digital Marketing & E-commerce Agency in Lahore",
     description:
-      "Premium digital marketing agency helping ambitious businesses dominate the digital landscape through strategic marketing, creative design, and data-driven advertising.",
+      "Full-service digital marketing, technical SEO, Google & Meta Ads, web development, and Shopify growth for ambitious businesses in Pakistan and globally.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Think Hawks — Digital Marketing & E-commerce Agency",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Think Hawks | Dominate the Digital Sky",
+    title: "Think Hawks | Digital Marketing & E-commerce Agency in Lahore",
     description:
-      "Premium digital marketing agency helping businesses grow online.",
+      "Full-service digital marketing, technical SEO, paid ads, web development, and Shopify growth.",
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -85,7 +79,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  metadataBase: new URL("https://thinkhawks.com"),
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({
@@ -96,10 +90,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={plusJakartaSans.variable} data-scroll-behavior="smooth">
       <body className="min-h-screen flex flex-col antialiased bg-white text-[#222222]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={organizationGraphJsonLd()} />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-ZYMFXXVK0P"
           strategy="afterInteractive"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Plus, Minus } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -12,7 +12,7 @@ export function FAQSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8FAF8]">
+    <section id="faq" className="py-20 lg:py-28 bg-[#F8FAF8]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           badge="FAQs"
@@ -22,54 +22,56 @@ export function FAQSection() {
         />
 
         <div ref={ref} className="mt-12 space-y-3">
-          {faqs.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className={`bg-white rounded-xl border overflow-hidden transition-all duration-200 ${
-                openIndex === i ? "border-primary/30 shadow-md" : "border-gray-100 shadow-sm"
-              }`}
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="flex items-center justify-between w-full text-left p-5 lg:p-6 cursor-pointer"
+          {faqs.map((faq, i) => {
+            const isOpen = openIndex === i;
+            return (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className={`bg-white rounded-xl border overflow-hidden transition-all duration-200 ${
+                  isOpen ? "border-primary/30 shadow-md" : "border-gray-100 shadow-sm"
+                }`}
               >
-                <span className="font-heading font-semibold text-[#222222] text-sm lg:text-base pr-4">
-                  {faq.question}
-                </span>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : i)}
+                  className="flex items-center justify-between w-full text-left p-5 lg:p-6 cursor-pointer"
+                >
+                  <h3 className="font-heading font-semibold text-[#222222] text-sm lg:text-base pr-4">
+                    {faq.question}
+                  </h3>
+                  <div
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
+                      isOpen ? "gradient-bg text-white" : "bg-gray-100 text-[#666666]"
+                    }`}
+                  >
+                    {isOpen ? (
+                      <Minus className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Plus className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </div>
+                </button>
+
+                {/* Keep answer mounted in SSR HTML so crawlers and AI systems can read every FAQ */}
                 <div
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                    openIndex === i ? "gradient-bg text-white" : "bg-gray-100 text-[#666666]"
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  {openIndex === i ? (
-                    <Minus className="w-4 h-4" />
-                  ) : (
-                    <Plus className="w-4 h-4" />
-                  )}
-                </div>
-              </button>
-
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
+                  <div className="overflow-hidden">
                     <div className="px-5 pb-5 lg:px-6 lg:pb-6 pt-0">
                       <div className="h-px bg-gray-100 mb-4" />
                       <p className="text-[#666666] text-sm leading-relaxed">{faq.answer}</p>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         <div className="mt-10 text-center p-6 bg-white rounded-xl shadow-sm">

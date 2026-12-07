@@ -1,11 +1,35 @@
 // ─── Services ────────────────────────────────────────────────────────────────
 
-export const services = [
+export interface ServiceItem {
+  id: string;
+  title: string;
+  seoTitle: string;
+  seoDescription: string;
+  description: string;
+  overview: string;
+  idealFor: string;
+  icon: string;
+  category: string;
+  color: string;
+  iconColor: string;
+  benefits: string[];
+  deliverables: { title: string; detail: string }[];
+  faqs: { question: string; answer: string }[];
+}
+
+export const services: ServiceItem[] = [
   {
     id: "social-media-marketing",
     title: "Social Media Marketing",
+    seoTitle: "Social Media Marketing Agency in Lahore & Global",
+    seoDescription:
+      "Full-service social media marketing in Lahore and worldwide. Strategy, Reels, content calendars, and community management across Instagram, Facebook, LinkedIn, and TikTok.",
     description:
       "Build a powerful social presence that drives engagement, brand awareness, and real business growth across all major platforms.",
+    overview:
+      "Social media marketing with Think Hawks combines platform-specific content production, monthly editorial calendars, short-form Reels, and active community management across Instagram, Facebook, LinkedIn, and TikTok. Rather than chasing vanity follower counts, every post and campaign is structured to build brand authority, drive qualified profile visits, and convert attention into inquiries or store sales.",
+    idealFor:
+      "Consumer brands, D2C e-commerce stores, clinics, restaurants, and B2B firms wanting consistent visibility and lead generation across social channels.",
     icon: "Share2",
     category: "Digital Marketing",
     color: "from-blue-500/10 to-blue-600/10",
@@ -16,12 +40,39 @@ export const services = [
       "Targeted audience growth",
       "Content strategy & creation",
     ],
+    deliverables: [
+      { title: "Channel Audit & Content Pillars", detail: "Audience research, competitor benchmarking, and a repeatable monthly content framework." },
+      { title: "Design, Copy & Short-Form Video", detail: "Scroll-stopping carousels, static creatives, and Reels/TikTok scripts aligned to your brand voice." },
+      { title: "Publishing & Community Management", detail: "Scheduled posting at peak engagement windows plus timely replies to comments and DMs." },
+      { title: "Monthly Growth & Attribution Reporting", detail: "Tracking saves, shares, reach, link clicks, and social-assisted leads or sales." },
+    ],
+    faqs: [
+      {
+        question: "Which social media platforms does Think Hawks manage?",
+        answer: "We manage Instagram, Facebook, LinkedIn, TikTok, and YouTube Shorts, selecting the 2–4 platforms where your specific buyers actually spend time.",
+      },
+      {
+        question: "How many posts per month are included?",
+        answer: "Our Starter plan includes 10 posts across 2 platforms, Growth includes 30 posts across 4 platforms, and Enterprise packages scale with custom Reels and video production.",
+      },
+      {
+        question: "How soon does organic social media show measurable results?",
+        answer: "Most brands see stronger reach, saves, and profile actions within 30–60 days, with compounding lead flow over 90 days when paired with paid amplification.",
+      },
+    ],
   },
   {
     id: "seo",
     title: "Search Engine Optimization",
+    seoTitle: "SEO Agency in Lahore — Technical, Local & AI Search SEO",
+    seoDescription:
+      "Data-driven SEO services in Lahore and globally. Technical SEO audits, on-page optimization, local Google Business Profile ranking, link acquisition, and AI Overview visibility.",
     description:
       "Dominate search rankings with technical SEO, content optimization, and link building strategies that drive organic traffic.",
+    overview:
+      "Think Hawks delivers full-stack Search Engine Optimization (SEO) covering crawlability, Core Web Vitals, schema markup, topical content architecture, local Google Business Profile rankings, and AI search readiness for Google AI Overviews, ChatGPT, and Perplexity. We fix the technical foundation first, then target commercial-intent keywords that bring qualified leads and e-commerce revenue.",
+    idealFor:
+      "Service businesses, SaaS teams, clinics, and Shopify or WordPress stores looking to lower paid acquisition costs through compounding organic search traffic.",
     icon: "Search",
     category: "Digital Marketing",
     color: "from-primary/10 to-primary-light/10",
@@ -32,12 +83,39 @@ export const services = [
       "Technical SEO audits",
       "Local SEO optimization",
     ],
+    deliverables: [
+      { title: "Technical SEO & Indexation Audit", detail: "Fixing crawl errors, canonicals, XML sitemaps, redirect chains, mobile parity, and Core Web Vitals (LCP, INP, CLS)." },
+      { title: "Keyword Mapping & Content Architecture", detail: "Mapping high-intent commercial and informational queries into hub-and-spoke topic clusters without cannibalization." },
+      { title: "Schema Markup & GEO Optimization", detail: "Structured JSON-LD (Organization, Service, Article, Product) and extractable answer blocks for Google AI Overviews and LLMs." },
+      { title: "Local SEO & Authority Link Building", detail: "Google Business Profile optimization, local citations, and white-hat editorial backlinks." },
+    ],
+    faqs: [
+      {
+        question: "How long does SEO take to produce qualified leads?",
+        answer: "Technical fixes and Google Business Profile improvements can lift impressions within 4–8 weeks, while competitive commercial rankings typically compound over 3–6 months.",
+      },
+      {
+        question: "Do you optimize for AI Overviews, ChatGPT, and Perplexity too?",
+        answer: "Yes. Alongside classic Google rankings, we implement clean SSR HTML, Schema.org entities, extractable answer blocks, and llms.txt discovery so AI engines can accurately cite your brand.",
+      },
+      {
+        question: "Do you offer local SEO in Lahore as well as international SEO?",
+        answer: "Yes. We rank local Pakistani businesses in Lahore, Karachi, and Islamabad map packs as well as international B2B and e-commerce brands targeting the UK, US, UAE, Canada, and Australia.",
+      },
+    ],
   },
   {
     id: "content-marketing",
     title: "Content Marketing",
+    seoTitle: "Content Marketing & SEO Copywriting Agency",
+    seoDescription:
+      "Authority-building content marketing services: SEO blog articles, pillar pages, landing page copy, email newsletters, and video scripts engineered for conversions and AI citations.",
     description:
       "Craft compelling content that educates your audience, builds authority, and converts visitors into loyal customers.",
+    overview:
+      "Our content marketing team plans, writes, and distributes research-backed articles, pillar guides, conversion copy, email newsletters, and short-form video scripts. Every piece is grounded in search intent, E-E-A-T credibility, and real buyer questions—built to rank in search engines, get cited in generative AI answers, and move readers toward booking a consultation.",
+    idealFor:
+      "B2B companies, agencies, healthcare providers, and e-commerce brands building long-term topical authority and inbound pipeline.",
     icon: "FileText",
     category: "Digital Marketing",
     color: "from-teal-500/10 to-teal-600/10",
@@ -48,12 +126,39 @@ export const services = [
       "Email newsletter campaigns",
       "Infographic creation",
     ],
+    deliverables: [
+      { title: "Editorial Strategy & Topic Clustering", detail: "Quarterly content roadmaps tied to buyer stages and high-margin service or product categories." },
+      { title: "People-First SEO & GEO Articles", detail: "In-depth articles structured with clear headings, data tables, direct answers, and internal links." },
+      { title: "Email Nurture & Newsletter Flows", detail: "Weekly insights and automated sequences that keep subscribers engaged and convert leads over time." },
+      { title: "Video & Carousel Scripts", detail: "Hook-driven scripts for Reels, TikTok, and YouTube explainers that reinforce brand expertise." },
+    ],
+    faqs: [
+      {
+        question: "How do you ensure content ranks without sounding robotic or generic?",
+        answer: "Every article starts with practitioner input, clear real-world examples, and clean structure—following Google's people-first standards rather than keyword-stuffed templates.",
+      },
+      {
+        question: "How do you measure content marketing ROI?",
+        answer: "We track organic landing-page leads, assisted conversions, email signups, and commercial keyword movement rather than vanity pageviews alone.",
+      },
+      {
+        question: "Can you refresh and rewrite our existing underperforming blog posts?",
+        answer: "Yes. Auditing and updating existing posts with better structure, current facts, and internal links is often the fastest path to page-one traffic.",
+      },
+    ],
   },
   {
     id: "website-development",
     title: "Website Development",
+    seoTitle: "Custom Website Development Agency — Next.js & Modern Web",
+    seoDescription:
+      "High-performance custom website development in Lahore using Next.js, React, and Tailwind CSS. Fast Core Web Vitals, SEO-ready architecture, and conversion-focused UI.",
     description:
       "Custom, high-performance websites built with modern technology that look stunning and convert visitors into customers.",
+    overview:
+      "Think Hawks engineers custom websites using modern frameworks like Next.js, TypeScript, and Tailwind CSS—combining server-side rendering, sub-2-second load speeds, clean accessibility, and conversion-focused layouts. Every site ships with technical SEO foundations built in: semantic HTML, clean URLs, Schema.org structured data, security headers, and lead capture integration.",
+    idealFor:
+      "Growing startups, service firms, and established companies replacing slow templates with a fast, custom-built web presence.",
     icon: "Code2",
     category: "Web Development",
     color: "from-orange-500/10 to-orange-600/10",
@@ -64,12 +169,39 @@ export const services = [
       "Mobile-first responsive",
       "SEO-ready architecture",
     ],
+    deliverables: [
+      { title: "UX Architecture & Custom UI Design", detail: "Bespoke wireframes and responsive design systems crafted around your conversion funnel." },
+      { title: "Next.js / SSR Engineering", detail: "Server-rendered pages optimized for Core Web Vitals (LCP, INP, CLS), clean DOM trees, and instant crawlability." },
+      { title: "Technical SEO & Analytics Setup", detail: "Canonical tags, XML sitemaps, JSON-LD schema, GA4 event tracking, and CRM/email integrations." },
+      { title: "Security Hardening & Launch QA", detail: "Strict CSP/HSTS headers, form rate-limiting, cross-device QA, and zero-downtime deployment." },
+    ],
+    faqs: [
+      {
+        question: "What tech stack do you use for custom websites?",
+        answer: "We primarily build with Next.js, React, TypeScript, and Tailwind CSS for speed, server-side SEO rendering, and long-term maintainability.",
+      },
+      {
+        question: "Are your websites SEO-ready at launch?",
+        answer: "Yes. Clean semantic headings, canonical URLs, XML sitemaps, Open Graph metadata, JSON-LD structured data, and compressed responsive images are included out of the box.",
+      },
+      {
+        question: "How long does a custom business website take to launch?",
+        answer: "Most custom marketing and corporate websites take 3–6 weeks from discovery and copy approval to production launch.",
+      },
+    ],
   },
   {
     id: "wordpress-development",
     title: "WordPress Development",
+    seoTitle: "WordPress & WooCommerce Development Services",
+    seoDescription:
+      "Custom WordPress and WooCommerce development in Lahore. Fast themes, clean plugin architecture, Core Web Vitals optimization, and secure SEO-ready builds.",
     description:
       "Professional WordPress sites with custom themes, plugins, and e-commerce solutions tailored to your business needs.",
+    overview:
+      "We build lightweight, secure WordPress and WooCommerce websites designed for teams that want full editorial control without bloated page-builder lag. From custom themes and WooCommerce checkout flows to speed tuning, caching, and security hardening, your WordPress site stays fast for visitors and clean for search crawlers.",
+    idealFor:
+      "Content publishers, service businesses, and online stores that prefer WordPress/WooCommerce's familiar CMS ecosystem.",
     icon: "Globe",
     category: "Web Development",
     color: "from-cyan-500/10 to-cyan-600/10",
@@ -80,12 +212,39 @@ export const services = [
       "Plugin customization",
       "Speed optimization",
     ],
+    deliverables: [
+      { title: "Custom & Lightweight Theme Setup", detail: "Clean WordPress templates without unnecessary third-party script bloat." },
+      { title: "WooCommerce & Payment Setup", detail: "Product catalogs, local Pakistani and international gateways, shipping zones, and tax rules." },
+      { title: "Core Web Vitals & Caching Tuning", detail: "Image WebP conversion, database cleanup, asset deferral, and CDN configuration." },
+      { title: "Security & Backup Hardening", detail: "Role permissions, firewall rules, automated backups, and safe update workflows." },
+    ],
+    faqs: [
+      {
+        question: "Can you speed up an existing slow WordPress website?",
+        answer: "Yes. We audit heavy plugins, unoptimized images, render-blocking scripts, and hosting bottlenecks to dramatically improve LCP and INP scores.",
+      },
+      {
+        question: "Should I choose WordPress/WooCommerce or Shopify for an online store?",
+        answer: "Shopify is faster to launch and easier to maintain day to day, while WooCommerce gives maximum customization and zero platform transaction fees. We help you pick based on your team and catalog.",
+      },
+      {
+        question: "Do you handle ongoing WordPress maintenance?",
+        answer: "Yes, we offer monthly care covering core/plugin updates, uptime monitoring, security checks, and minor content edits.",
+      },
+    ],
   },
   {
     id: "landing-page-design",
     title: "Landing Page Design",
+    seoTitle: "High-Converting Landing Page Design Services",
+    seoDescription:
+      "Conversion-focused landing page design for Google Ads, Meta Ads, and lead generation campaigns. Fast load speeds, clear messaging hierarchy, and A/B test readiness.",
     description:
       "High-converting landing pages designed with psychology-driven principles to maximize your campaign ROI.",
+    overview:
+      "Think Hawks designs and builds dedicated campaign landing pages engineered to turn paid ad clicks into qualified leads or purchases. Every page aligns message-match with your ad copy, puts a single clear offer above the fold, reinforces trust with real social proof, and loads fast on mobile devices to lower your cost per acquisition.",
+    idealFor:
+      "Brands running Google Ads, Meta Ads, or TikTok Ads that want higher conversion rates without increasing ad spend.",
     icon: "Layout",
     category: "Web Development",
     color: "from-pink-500/10 to-pink-600/10",
@@ -96,12 +255,39 @@ export const services = [
       "Fast page load speed",
       "Lead capture forms",
     ],
+    deliverables: [
+      { title: "Conversion Copywriting & Wireframing", detail: "Clear value propositions, objection-handling sections, and friction-free CTAs." },
+      { title: "Mobile-First Responsive Build", detail: "Designed for thumb-scrolling ad traffic with fast rendering and zero layout shift." },
+      { title: "Form, WhatsApp & Pixel Tracking", detail: "Conversion events wired to GA4, Meta Pixel, Conversions API, and Google Ads." },
+      { title: "A/B Variant Readiness", detail: "Modular hero and offer blocks structured for rapid headline and CTA split testing." },
+    ],
+    faqs: [
+      {
+        question: "Why use a dedicated landing page instead of sending ad traffic to our homepage?",
+        answer: "Homepages serve multiple audiences and distractions. A dedicated landing page matches the exact ad promise and keeps visitors focused on one conversion action.",
+      },
+      {
+        question: "How quickly can you deliver a campaign landing page?",
+        answer: "Typically within 5–10 business days including copywriting, custom UI design, development, and tracking setup.",
+      },
+      {
+        question: "Can landing pages connect directly to our CRM or WhatsApp?",
+        answer: "Yes. We connect forms to email notifications, CRMs, Google Sheets, or direct WhatsApp lead flows.",
+      },
+    ],
   },
   {
     id: "graphic-design",
     title: "Graphic Design",
+    seoTitle: "Graphic Design Services for Digital Brands & Campaigns",
+    seoDescription:
+      "High-impact graphic design for social media, paid ad creatives, pitch decks, packaging, and print. Fast turnaround tailored to conversion and brand consistency.",
     description:
       "Visually stunning designs that communicate your brand message with clarity, creativity, and professional polish.",
+    overview:
+      "Our creative team produces campaign graphics, social media visuals, performance ad creatives, pitch decks, and marketing collateral built to stand out in crowded feeds. Unlike generic template work, every asset is designed around visual hierarchy, clear typography, and your brand system so your ads and channels look unmistakably yours.",
+    idealFor:
+      "Marketing teams, e-commerce brands, and growing companies needing reliable, conversion-aware design output every week.",
     icon: "Palette",
     category: "Creative Services",
     color: "from-rose-500/10 to-rose-600/10",
@@ -112,12 +298,39 @@ export const services = [
       "Presentation design",
       "Print design",
     ],
+    deliverables: [
+      { title: "Paid Ad & Social Creative Kits", detail: "Static and carousel creatives built in Meta, TikTok, Google Display, and LinkedIn aspect ratios." },
+      { title: "Sales Decks & Company Profiles", detail: "Clean, persuasive PDF and slide presentations for B2B pitches and investor meetings." },
+      { title: "E-commerce Product & A+ Visuals", detail: "Store banners, comparison graphics, and marketplace A+ imagery that lift add-to-cart rates." },
+      { title: "Print & Packaging Collateral", detail: "Brochures, flyers, stationery, and unboxing inserts delivered print-ready." },
+    ],
+    faqs: [
+      {
+        question: "How fast is your graphic design turnaround?",
+        answer: "Standard social and ad creative requests are delivered within 24–48 business hours under our monthly retainer plans.",
+      },
+      {
+        question: "Do we receive editable source files?",
+        answer: "Yes. Final deliverables include web-ready exports plus editable Figma, Illustrator, or Photoshop source files as agreed.",
+      },
+      {
+        question: "Can you design specifically for high-ROAS Meta and TikTok ads?",
+        answer: "Yes. Our designers work directly alongside our paid media buyers to iterate hooks, comparison layouts, and UGC-style frames based on CTR and CPA data.",
+      },
+    ],
   },
   {
     id: "branding",
     title: "Branding",
+    seoTitle: "Brand Identity & Strategy Agency in Lahore",
+    seoDescription:
+      "Strategic branding agency services: brand positioning, logo design, color and typography systems, brand guidelines, and messaging for startups and scaling brands.",
     description:
       "Build a distinctive brand identity that resonates with your target audience and sets you apart from the competition.",
+    overview:
+      "Think Hawks develops cohesive brand identities from positioning and verbal messaging to logos, typography, color systems, and comprehensive brand guidelines. Whether launching a new e-commerce label or repositioning an established company, we build visual and verbal systems that earn immediate trust and stay consistent across web, social, and packaging.",
+    idealFor:
+      "New D2C brands, tech startups, and established businesses outgrowing an inconsistent or dated visual identity.",
     icon: "Sparkles",
     category: "Creative Services",
     color: "from-amber-500/10 to-amber-600/10",
@@ -128,12 +341,39 @@ export const services = [
       "Color & typography system",
       "Brand strategy",
     ],
+    deliverables: [
+      { title: "Brand Positioning & Messaging", detail: "Target audience definition, value proposition, tone of voice, and competitive differentiation." },
+      { title: "Logo Suite & Visual System", detail: "Primary, secondary, and icon marks plus responsive usage rules across dark and light surfaces." },
+      { title: "Typography & Color Architecture", detail: "Accessible font pairings and color tokens ready for web, print, and social templates." },
+      { title: "Brand Guidelines Book", detail: "A clear digital brand manual your internal team, freelancers, and printers can follow effortlessly." },
+    ],
+    faqs: [
+      {
+        question: "What is included in a complete Think Hawks branding package?",
+        answer: "Brand discovery, positioning notes, primary and alternate logo marks, color palette, typography hierarchy, social templates, and a comprehensive PDF brand guidelines book.",
+      },
+      {
+        question: "How many logo concepts and revisions do we get?",
+        answer: "We present 2–3 distinct strategic directions rather than random sketches, followed by structured refinement rounds until the final system is locked.",
+      },
+      {
+        question: "Can you rebrand an existing business without losing customer recognition?",
+        answer: "Yes. We plan phased brand refreshes that modernize typography, clarity, and digital polish while preserving the equity your audience already recognizes.",
+      },
+    ],
   },
   {
     id: "google-ads",
     title: "Google Ads",
+    seoTitle: "Google Ads Management Agency — Search, Shopping & PMax",
+    seoDescription:
+      "ROI-focused Google Ads agency in Lahore and globally. Search, Google Shopping, Performance Max, YouTube, and conversion tracking built to lower CPA and scale ROAS.",
     description:
       "Data-driven Google Ads campaigns that put your business in front of high-intent customers ready to convert.",
+    overview:
+      "Our Google Ads specialists structure and manage high-intent Search, Google Shopping, Performance Max, Display, and YouTube campaigns designed around verified conversions—not wasted broad-match clicks. From keyword intent segmentation and negative keyword pruning to landing page alignment and enhanced conversion tracking, every rupee or dollar of ad spend is accountable.",
+    idealFor:
+      "Service providers capturing active local/international demand and e-commerce stores scaling profitable Google Shopping revenue.",
     icon: "Target",
     category: "Paid Advertising",
     color: "from-red-500/10 to-red-600/10",
@@ -144,12 +384,39 @@ export const services = [
       "YouTube advertising",
       "Remarketing strategies",
     ],
+    deliverables: [
+      { title: "Account Audit & Keyword Architecture", detail: "High-intent campaign segmentation, match-type discipline, and negative keyword shields." },
+      { title: "Google Merchant Center & Shopping Feeds", detail: "Clean product titles, GTIN/feed attributes, and structured Performance Max asset groups." },
+      { title: "GA4 & Enhanced Conversion Tracking", detail: "Accurate tracking of phone calls, form leads, WhatsApp clicks, and purchase values." },
+      { title: "Weekly Bid, Search-Term & Ad Copy Optimization", detail: "Ongoing RSA testing, Quality Score improvements, and transparent ROAS/CPA reporting." },
+    ],
+    faqs: [
+      {
+        question: "What monthly ad budget do I need for Google Ads?",
+        answer: "We typically recommend at least $500–$1,000 USD/month in ad spend (paid directly to Google) so campaigns gather enough conversion data to optimize profitably.",
+      },
+      {
+        question: "Do you set up conversion tracking and Google Tag Manager?",
+        answer: "Yes. Clean conversion tracking across forms, calls, and e-commerce checkouts is mandatory before we scale any Google Ads spend.",
+      },
+      {
+        question: "How quickly do Google Ads start generating leads or sales?",
+        answer: "Search and Shopping campaigns begin generating qualified clicks within days of launch, with CPA and ROAS efficiency sharpening over the first 30–60 days.",
+      },
+    ],
   },
   {
     id: "facebook-ads",
     title: "Facebook Ads",
+    seoTitle: "Facebook Ads Agency — Full-Funnel Meta Advertising",
+    seoDescription:
+      "Data-driven Facebook Ads management for lead generation and Shopify e-commerce. Creative testing, Meta Pixel + CAPI tracking, retargeting, and ROAS scaling.",
     description:
       "Precision-targeted Facebook advertising campaigns that reach your ideal customers and drive measurable results.",
+    overview:
+      "Think Hawks runs full-funnel Facebook (Meta) advertising built around disciplined creative testing, clean Pixel and Conversions API (CAPI) tracking, and structured TOF/MOF/BOF audience architecture. We pair thumb-stopping creative hooks with clear offers and retargeting sequences so your campaigns turn cold attention into profitable leads and orders.",
+    idealFor:
+      "E-commerce stores, clinics, real estate teams, education brands, and service businesses scaling predictable lead or order volume.",
     icon: "MousePointer",
     category: "Paid Advertising",
     color: "from-blue-600/10 to-blue-700/10",
@@ -160,12 +427,39 @@ export const services = [
       "Campaign optimization",
       "Performance reporting",
     ],
+    deliverables: [
+      { title: "Meta Business Manager, Pixel & CAPI Setup", detail: "Server-side and browser event tracking for accurate purchase and lead attribution." },
+      { title: "Creative Testing Framework", detail: "Structured testing of hooks, formats, and angles to beat creative fatigue and lower CPA." },
+      { title: "Full-Funnel Retargeting & Lookalikes", detail: "Dynamic product ads and segmented retargeting for cart abandoners and high-intent engagers." },
+      { title: "Transparent Weekly/Monthly Reporting", detail: "Clear breakdowns of ROAS, cost per lead, thumbstop rate, and winning creatives." },
+    ],
+    faqs: [
+      {
+        question: "Do you create the ad images, videos, and copy for Facebook Ads?",
+        answer: "Yes. Our creative and copy team produces ad graphics, carousel layouts, and UGC/video briefs alongside media buying.",
+      },
+      {
+        question: "Can you run Facebook Lead Ads and WhatsApp click campaigns for Pakistani businesses?",
+        answer: "Yes. We run conversion-optimized website, Instant Form, and Click-to-WhatsApp campaigns tailored to how Pakistani and international buyers prefer to inquire.",
+      },
+      {
+        question: "How do you prevent ad spend waste when scaling budgets?",
+        answer: "We validate winning creatives at controlled test budgets first, monitor frequency and marginal CPA closely, and scale winners incrementally.",
+      },
+    ],
   },
   {
     id: "instagram-ads",
     title: "Instagram Ads",
+    seoTitle: "Instagram Ads Agency — Reels, Stories & Shopping Campaigns",
+    seoDescription:
+      "High-performing Instagram Ads management. Native Reels, Stories, and Carousel campaigns built for fashion, beauty, lifestyle, and local brands.",
     description:
       "Eye-catching Instagram ad campaigns that capture attention, spark interest, and drive traffic to your business.",
+    overview:
+      "Our Instagram Ads campaigns are built specifically for vertical mobile attention—combining native-feeling Reels, interactive Stories, and swipeable Carousels with Meta's conversion optimization. Whether driving D2C e-commerce checkouts or local profile inquiries, we pair sharp visual storytelling with disciplined audience and placement data.",
+    idealFor:
+      "Fashion, skincare, food, fitness, lifestyle, and visual D2C brands targeting mobile-first shoppers.",
     icon: "Image",
     category: "Paid Advertising",
     color: "from-fuchsia-500/10 to-fuchsia-600/10",
@@ -176,12 +470,39 @@ export const services = [
       "Influencer partnerships",
       "Visual content creation",
     ],
+    deliverables: [
+      { title: "Vertical-First Reels & Stories Production", detail: "9:16 mobile creatives paced to hook viewers in the first two seconds." },
+      { title: "Catalog & Carousel Retargeting", detail: "Showcase collections and bestsellers dynamically to warm website visitors." },
+      { title: "Creator & UGC Ad Amplification", detail: "Whitelisting creator content and UGC reviews to boost social proof and CTR." },
+      { title: "Placement & Funnel Attribution", detail: "Isolating Stories, Reels, and Feed performance to concentrate budget on converting placements." },
+    ],
+    faqs: [
+      {
+        question: "What ad formats perform best on Instagram right now?",
+        answer: "Native-style Reels (9:16 short video) and clean product Carousels with strong first-frame visual hooks consistently outperform static banner-style ads.",
+      },
+      {
+        question: "Should I run Instagram Ads separately from Facebook Ads?",
+        answer: "We test Meta Advantage+ placements alongside Instagram-dedicated Reels/Stories campaigns so budget flows automatically while creative fits each format natively.",
+      },
+      {
+        question: "Can Instagram Ads drive direct orders on Shopify?",
+        answer: "Yes. With Meta Pixel, Conversions API, and product catalog sync, Instagram Ads optimize directly for website purchases and track exact ROAS.",
+      },
+    ],
   },
   {
     id: "performance-marketing",
     title: "Performance Marketing",
+    seoTitle: "Performance Marketing Agency — Multi-Channel Paid Growth",
+    seoDescription:
+      "ROI-focused performance marketing across Google, Meta, and TikTok. Attribution modeling, creative iteration, and CPA/ROAS optimization for measurable revenue.",
     description:
       "ROI-focused marketing strategies where you only pay for measurable results — clicks, leads, and conversions.",
+    overview:
+      "Think Hawks' performance marketing brings Google Ads, Meta Ads, TikTok Ads, landing pages, and conversion analytics into one unified growth loop. Every campaign is managed against unit-economics targets—Cost Per Acquisition (CPA), Return on Ad Spend (ROAS), and qualified pipeline—with weekly optimization cycles and zero vanity reporting.",
+    idealFor:
+      "Growth-stage e-commerce brands and funded startups managing multi-channel paid acquisition budgets.",
     icon: "TrendingUp",
     category: "Digital Marketing",
     color: "from-primary/10 to-green-600/10",
@@ -192,12 +513,39 @@ export const services = [
       "Real-time optimization",
       "Transparent ROI reporting",
     ],
+    deliverables: [
+      { title: "Cross-Channel Budget Allocation", detail: "Balancing demand capture (Google Search/Shopping) with demand creation (Meta/TikTok)." },
+      { title: "Server-Side & Multi-Touch Attribution", detail: "GA4, UTM hygiene, and platform CAPI setup to reconcile ad platform claims with real revenue." },
+      { title: "Rapid Creative & Offer Sprints", detail: "Weekly creative testing matrices to keep acquisition costs predictable as spend grows." },
+      { title: "Executive P&L & MER Dashboards", detail: "Tracking Marketing Efficiency Ratio (MER), CAC, LTV, and net contribution margin." },
+    ],
+    faqs: [
+      {
+        question: "How is performance marketing different from standard ad management?",
+        answer: "Performance marketing looks beyond platform clicks to your full funnel—ad creatives, landing page conversion rate, average order value, and blended Marketing Efficiency Ratio.",
+      },
+      {
+        question: "Which channels do you combine in a performance retainer?",
+        answer: "Most clients combine Meta (Facebook + Instagram) with Google Search/Shopping or TikTok Ads, backed by Klaviyo email retention.",
+      },
+      {
+        question: "How often do you review and adjust campaigns?",
+        answer: "Media buyers monitor pacing and anomalies daily, run structured creative/bid optimizations weekly, and deliver full performance breakdowns every week or month.",
+      },
+    ],
   },
   {
     id: "lead-generation",
     title: "Lead Generation",
+    seoTitle: "B2B & Service Lead Generation Agency",
+    seoDescription:
+      "Predictable lead generation systems combining targeted search and social ads, high-converting funnels, CRM routing, and email follow-up to fill your sales pipeline.",
     description:
       "Systematic lead generation strategies that fill your pipeline with qualified prospects ready to become customers.",
+    overview:
+      "We build end-to-end lead generation systems that combine intent-driven Google Search and LinkedIn/Meta campaigns with qualifying landing pages, lead magnets, and automated email/WhatsApp follow-up. Instead of flooding your sales team with unqualified contacts, we optimize for sales-qualified inquiries, booked calls, and lower cost per closed deal.",
+    idealFor:
+      "Consultancies, clinics, real estate agencies, SaaS companies, and B2B service providers seeking steady consultation bookings.",
     icon: "Users",
     category: "Digital Marketing",
     color: "from-teal-500/10 to-teal-600/10",
@@ -208,12 +556,39 @@ export const services = [
       "CRM integration",
       "Lead scoring & nurturing",
     ],
+    deliverables: [
+      { title: "Offer & Lead Magnet Architecture", detail: "Audits, calculators, consultations, or guides tailored to attract ready-to-buy prospects." },
+      { title: "Targeted Acquisition Campaigns", detail: "Search, LinkedIn, and Meta lead campaigns filtered by geography, role, and intent." },
+      { title: "Qualifying Forms & CRM Routing", detail: "Multi-step forms and instant notifications so your sales team responds within minutes." },
+      { title: "Automated Follow-Up Sequences", detail: "Email and WhatsApp nurture flows that warm prospects who don't book on the first visit." },
+    ],
+    faqs: [
+      {
+        question: "How do you improve lead quality, not just lead volume?",
+        answer: "We use high-intent search keywords, qualifying form questions (service, budget, timeline), and conversion feedback loops rather than broad cheap clicks.",
+      },
+      {
+        question: "Can leads go directly into our CRM or WhatsApp?",
+        answer: "Yes. We connect landing page forms and Meta Instant Forms directly to HubSpot, Pipedrive, Google Sheets, email, or WhatsApp workflows.",
+      },
+      {
+        question: "Do you work with both B2B and local B2C service leads?",
+        answer: "Yes. We generate leads for international B2B firms as well as local clinics, real estate, and education providers in Pakistan.",
+      },
+    ],
   },
   {
     id: "conversion-optimization",
     title: "Conversion Optimization",
+    seoTitle: "Conversion Rate Optimization (CRO) Agency",
+    seoDescription:
+      "Turn more existing website traffic into leads and sales with UX audits, funnel diagnostics, A/B testing, checkout optimization, and speed improvements.",
     description:
       "Turn more of your existing traffic into customers through data-driven CRO strategies and systematic testing.",
+    overview:
+      "Conversion Rate Optimization (CRO) helps you extract more revenue and leads from the traffic you already pay for. Think Hawks audits analytics drop-offs, session behavior, page speed, copy clarity, and checkout/form friction—then ships prioritized UI, offer, and A/B test improvements that lift conversion rates and average order value.",
+    idealFor:
+      "Shopify stores and lead-gen websites receiving steady traffic where conversion rates or checkout completion lag behind benchmarks.",
     icon: "BarChart3",
     category: "Digital Marketing",
     color: "from-sky-500/10 to-sky-600/10",
@@ -224,13 +599,39 @@ export const services = [
       "UX improvements",
       "Funnel optimization",
     ],
+    deliverables: [
+      { title: "Funnel & Heatmap Diagnostics", detail: "Pinpointing exact drop-off steps across landing pages, product pages, carts, and checkout." },
+      { title: "Prioritized CRO Roadmap", detail: "ICE-scored fixes targeting high-traffic, high-impact friction points first." },
+      { title: "Offer, Trust & Copy Enhancements", detail: "Clearer headlines, proof placement, guarantees, and cart/upsell nudges." },
+      { title: "A/B Experimentation & Speed Fixes", detail: "Controlled split tests and Core Web Vitals cleanup to validate real conversion lifts." },
+    ],
+    faqs: [
+      {
+        question: "When should a business invest in CRO?",
+        answer: "As soon as you have consistent traffic (from SEO or paid ads) and want to increase sales or leads without raising your ad budget.",
+      },
+      {
+        question: "What parts of an e-commerce store usually yield the biggest CRO wins?",
+        answer: "Above-the-fold product clarity, mobile sticky add-to-cart, shipping/COD transparency, trust badges, cart drawers, and faster mobile page speed.",
+      },
+      {
+        question: "Do you implement the changes directly or only send a report?",
+        answer: "We both diagnose and implement—updating your Next.js, WordPress, or Shopify storefront directly and measuring the before/after impact.",
+      },
+    ],
   },
-  // ─── NEW ─────────────────────────────────────────────────────────────────
   {
     id: "ecommerce-growth",
     title: "E-commerce Growth Solutions",
+    seoTitle: "Shopify & E-commerce Growth Agency in Pakistan",
+    seoDescription:
+      "End-to-end Shopify store development, JazzCash/EasyPaisa & Stripe integration, complete store management, and Meta/TikTok/Google ads that scale e-commerce revenue.",
     description:
       "End-to-end e-commerce solutions — from Shopify store development and product research to marketplace strategy, payment integrations, and multi-channel performance marketing that scales revenue.",
+    overview:
+      "Think Hawks E-commerce Growth Solutions gives brands a single partner for building, operating, and scaling profitable online stores. From custom Shopify development and local Pakistani gateways (JazzCash, EasyPaisa, HBL Pay) or Stripe/PayPal to product research, daily order operations, and 6.8x average ROAS performance ads, we run every layer of e-commerce growth.",
+    idealFor:
+      "Pakistani retail brands launching online, D2C founders scaling Shopify revenue, and cross-border sellers expanding to the UK, US, UAE, and Canada.",
     icon: "ShoppingBag",
     category: "E-commerce",
     color: "from-emerald-500/10 to-teal-600/10",
@@ -251,12 +652,39 @@ export const services = [
       "Marketplace Strategy (Daraz, Amazon, eBay)",
       "Store Maintenance & Updates",
     ],
+    deliverables: [
+      { title: "Conversion-Ready Shopify Store Build", detail: "Fast mobile-first themes, product SEO, COD & local courier integrations (TCS, Leopards, PostEx), plus Stripe/PayPal for international markets." },
+      { title: "Product Research & Catalog Optimization", detail: "Margin validation, persuasive descriptions, variant setup, and search-optimized collection architecture." },
+      { title: "Full-Funnel E-commerce Acquisition", detail: "Meta Ads, TikTok Ads, Google Shopping/PMax, and Klaviyo email/SMS retention flows." },
+      { title: "Dedicated Store Operations", detail: "Inventory updates, order fulfillment, customer chat/WhatsApp support, and monthly P&L reporting." },
+    ],
+    faqs: [
+      {
+        question: "How much does Shopify store development cost in Pakistan?",
+        answer: "Basic Shopify store packages start from PKR 80,000 (up to 50 products) and scale based on custom design, integrations, and ongoing store management retainers.",
+      },
+      {
+        question: "Can you integrate JazzCash, EasyPaisa, and international gateways?",
+        answer: "Yes. We configure JazzCash, EasyPaisa, HBL Pay, 2Checkout, and Cash-on-Delivery workflows for Pakistan, plus Stripe, PayPal, and Shopify Markets for international sales.",
+      },
+      {
+        question: "Do you have verified proof of client store performance?",
+        answer: "Yes—our portfolio showcases unedited Shopify dashboard results from Trendz Trove, including Rs 692,413 across 152 orders in an 11-day window.",
+      },
+    ],
   },
   {
     id: "marketplace-management",
     title: "Marketplace Management",
+    seoTitle: "Amazon, eBay & Etsy Marketplace Management Agency",
+    seoDescription:
+      "Complete Amazon Seller Central, eBay, and Etsy store creation and management. Account setup, SEO product listings, FBA logistics, sponsored ads, and daily operations.",
     description:
       "Complete Amazon, eBay, and Etsy store creation and management — account setup, product listings, listing optimization, order handling, customer support, and ongoing growth, all handled by one team.",
+    overview:
+      "Our Marketplace Management team builds and operates Amazon, eBay, and Etsy seller accounts end to end. From compliant Seller Central and shop setup, keyword-driven product listings, and A+ Content to daily account health monitoring, order handling, customer support, and Sponsored Ads, one dedicated team manages every step under transparent monthly reporting.",
+    idealFor:
+      "Manufacturers, exporters, handmade/custom creators, and e-commerce brands selling on Amazon, eBay, Etsy, or Daraz alongside Shopify.",
     icon: "Store",
     category: "E-commerce",
     color: "from-amber-500/10 to-orange-600/10",
@@ -275,6 +703,26 @@ export const services = [
       "Customer Support & Review Management",
       "Marketplace Advertising (Sponsored Ads, Etsy Ads)",
       "Ongoing Growth & Monthly Reporting",
+    ],
+    deliverables: [
+      { title: "Account Setup & Compliance Verification", detail: "Clean store registration, policies, shipping templates, and category approvals across Amazon, eBay, and Etsy." },
+      { title: "Marketplace SEO & A+ Listings", detail: "Search-term-backed titles, bullet points, backend attributes, tags, and A+ Content built to rank and win the Buy Box." },
+      { title: "Daily Operations & Buyer Support", detail: "Inventory sync, order dispatching, returns/disputes, and prompt customer replies protecting seller ratings." },
+      { title: "Sponsored Ads & Multi-Channel Growth", detail: "Amazon Sponsored Products/Brands, Etsy Ads, and cross-channel reporting alongside your Shopify store." },
+    ],
+    faqs: [
+      {
+        question: "Can you manage Amazon, eBay, and Etsy accounts together from Pakistan?",
+        answer: "Yes. We help local and overseas sellers manage multi-channel marketplace accounts with unified inventory, pricing, and monthly revenue reporting.",
+      },
+      {
+        question: "Which marketplace is best to start with?",
+        answer: "Amazon works best for products with proven search demand and FBA margins; eBay is the fastest low-capital entry to international buyers; Etsy wins for handmade, custom, vintage, and digital goods.",
+      },
+      {
+        question: "Do you handle marketplace SEO and Sponsored Ads as well as customer support?",
+        answer: "Yes. Our one-team process includes account setup, listing SEO, daily account health, order handling, buyer support, and marketplace advertising.",
+      },
     ],
   },
 ];
@@ -732,106 +1180,154 @@ export const workSteps = [
 export const blogPosts = [
   {
     id: 1,
-    title: "10 SEO Strategies That Will Dominate Search Rankings in 2025",
+    title: "Technical SEO & AI Search Strategies That Win Rankings in 2026",
     excerpt:
-      "Discover the latest SEO techniques that are driving massive organic growth for businesses. From AI-optimized content to technical SEO fundamentals.",
+      "How to earn rankings in Google Search and citations in AI Overviews, ChatGPT, and Perplexity—covering crawlability, Core Web Vitals, schema markup, and topical authority.",
+    keyTakeaway:
+      "Search visibility in 2026 requires fast server-rendered HTML, clean canonicals and sitemaps, structured JSON-LD entities, and people-first topic clusters with direct 40–60 word answer blocks—serving both classic Google rankings and generative AI retrieval.",
     category: "SEO",
-    author: "Think Hawks Team",
+    author: "Sana Malik",
+    authorRole: "Head of SEO & Content",
     date: "January 15, 2025",
-    readTime: "8 min read",
-    image: "/blog/seo-2025.jpg",
+    publishedIso: "2025-01-15",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "6 min read",
     slug: "seo-strategies-2025",
+    relatedServiceSlug: "seo",
     featured: true,
   },
   {
     id: 2,
-    title: "How to Build a High-Converting Facebook Ad Funnel from Scratch",
+    title: "How to Build a High-Converting Meta (Facebook & Instagram) Ad Funnel",
     excerpt:
-      "Step-by-step guide to creating Facebook ad funnels that consistently convert cold audiences into paying customers.",
+      "A practical TOFU, MOFU, and BOFU Meta Ads blueprint—creative testing matrices, Pixel + Conversions API tracking, and retargeting budgets that convert cold traffic.",
+    keyTakeaway:
+      "Profitable Meta Ad funnels separate cold prospecting (TOFU), social-proof consideration (MOFU), and high-intent retargeting (BOFU) backed by Conversions API tracking and weekly creative hook testing rather than asking strangers to buy on the first impression.",
     category: "Paid Ads",
-    author: "Think Hawks Team",
+    author: "Zain Ul Abideen",
+    authorRole: "Paid Ads Manager",
     date: "January 10, 2025",
-    readTime: "12 min read",
-    image: "/blog/facebook-ads.jpg",
+    publishedIso: "2025-01-10",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "6 min read",
     slug: "facebook-ad-funnel-guide",
+    relatedServiceSlug: "facebook-ads",
     featured: false,
   },
   {
     id: 3,
-    title: "Why Your Website is Killing Your Conversions (And How to Fix It)",
+    title: "Why Your Website Is Losing Conversions (And Exact CRO Fixes)",
     excerpt:
-      "Common website mistakes that cost businesses thousands in lost revenue — and the exact fixes that can double your conversion rate.",
+      "The five conversion bottlenecks costing businesses qualified leads and checkouts—plus practical Core Web Vitals, above-the-fold clarity, and trust fixes.",
+    keyTakeaway:
+      "Most conversion leaks stem from slow mobile LCP, unclear above-the-fold offers, generic CTAs, and missing proof near forms. Fixing speed, headline specificity, and checkout friction lifts lead volume without spending more on ads.",
     category: "Web Development",
-    author: "Think Hawks Team",
+    author: "Bilal Ahmed",
+    authorRole: "Lead Web Developer",
     date: "January 5, 2025",
-    readTime: "10 min read",
-    image: "/blog/cro.jpg",
+    publishedIso: "2025-01-05",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "5 min read",
     slug: "website-conversion-optimization",
+    relatedServiceSlug: "conversion-optimization",
     featured: false,
   },
   {
     id: 4,
-    title: "The Complete Guide to Social Media Marketing for Small Businesses",
+    title: "Social Media Marketing Playbook for Growing Businesses",
     excerpt:
-      "Everything small business owners need to know about social media marketing — platforms, content, scheduling, and measuring ROI.",
+      "How to pick the right 1–2 social platforms, batch Reels and carousels consistently, manage DMs, and track business metrics beyond follower counts.",
+    keyTakeaway:
+      "Small and mid-sized businesses win on social media by committing to 1–2 buyer-relevant platforms, batching educational and proof-driven Reels weekly, and measuring saves, shares, WhatsApp clicks, and qualified inquiries instead of vanity likes.",
     category: "Social Media",
-    author: "Think Hawks Team",
+    author: "Asim Hafeez",
+    authorRole: "CEO & Founder",
     date: "December 28, 2024",
-    readTime: "15 min read",
-    image: "/blog/social-media.jpg",
+    publishedIso: "2024-12-28",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "5 min read",
     slug: "social-media-guide-small-business",
+    relatedServiceSlug: "social-media-marketing",
     featured: false,
   },
   {
     id: 5,
-    title: "Google Ads vs Facebook Ads: Which Should You Choose in 2025?",
+    title: "Google Ads vs Meta Ads: Where Should You Invest Your Budget?",
     excerpt:
-      "An honest comparison of Google Ads and Facebook Ads to help you decide where to invest your advertising budget.",
+      "An objective comparison of Google Search & Shopping vs Facebook & Instagram Ads—costs, buyer intent, creative needs, and how to combine both channels.",
+    keyTakeaway:
+      "Google Ads captures existing high-intent search demand (ideal for urgent services and Shopping), while Meta Ads creates demand visually (ideal for D2C e-commerce and lifestyle offers). Combining search capture with social retargeting outperforms either channel alone.",
     category: "Paid Ads",
-    author: "Think Hawks Team",
+    author: "Zain Ul Abideen",
+    authorRole: "Paid Ads Manager",
     date: "December 20, 2024",
-    readTime: "9 min read",
-    image: "/blog/google-vs-facebook.jpg",
+    publishedIso: "2024-12-20",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "5 min read",
     slug: "google-ads-vs-facebook-ads-2025",
+    relatedServiceSlug: "google-ads",
     featured: false,
   },
   {
     id: 6,
-    title: "Content Marketing ROI: How to Measure What Actually Matters",
+    title: "Content Marketing ROI: How to Measure Pipeline, Not Vanity Views",
     excerpt:
-      "Stop measuring vanity metrics. Learn which content marketing KPIs actually predict business growth and how to track them.",
+      "Learn which content marketing KPIs predict real revenue—assisted conversions, commercial keyword rankings, lead velocity, and simple CRM attribution.",
+    keyTakeaway:
+      "Measuring content marketing solely by pageviews hides real ROI. Track commercial-intent keyword movement, newsletter-to-consultation conversion rates, assisted conversions in GA4, and cost per content-sourced lead over 90–180 days.",
     category: "Content Marketing",
-    author: "Think Hawks Team",
+    author: "Sana Malik",
+    authorRole: "Head of SEO & Content",
     date: "December 15, 2024",
-    readTime: "7 min read",
-    image: "/blog/content-roi.jpg",
+    publishedIso: "2024-12-15",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "5 min read",
     slug: "content-marketing-roi-guide",
+    relatedServiceSlug: "content-marketing",
     featured: false,
   },
   {
     id: 7,
-    title: "How to Start a Shopify Store in Pakistan: Complete 2025 Guide",
+    title: "How to Start a Shopify Store in Pakistan: Complete Setup & Growth Guide",
     excerpt:
-      "Everything you need to know to launch a profitable Shopify store in Pakistan — from product research and store setup to local payment gateways and marketing.",
+      "Step-by-step blueprint for launching a profitable Shopify store from Pakistan—product validation, JazzCash/EasyPaisa & COD setup, couriers, and Meta/TikTok ads.",
+    keyTakeaway:
+      "Pakistani founders can launch a high-converting Shopify store in 2–5 weeks by validating unit margins first, integrating JazzCash/EasyPaisa and COD courier workflows (TCS, Leopards, PostEx), and driving early sales via structured Meta and TikTok testing.",
     category: "E-commerce",
-    author: "Think Hawks Team",
+    author: "Aisha Khan",
+    authorRole: "E-commerce Strategist",
     date: "February 1, 2025",
-    readTime: "18 min read",
-    image: "/blog/shopify-pakistan.jpg",
+    publishedIso: "2025-02-01",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "7 min read",
     slug: "shopify-store-pakistan-guide",
+    relatedServiceSlug: "ecommerce-growth",
     featured: false,
   },
   {
     id: 8,
-    title: "Shopify vs WooCommerce vs Daraz: Which Platform is Best for Pakistan?",
+    title: "Shopify vs WooCommerce vs Daraz: Best E-commerce Platform for Pakistan",
     excerpt:
-      "A data-driven comparison of the top e-commerce platforms for Pakistani sellers — with real revenue benchmarks and platform-specific tips.",
+      "A practical comparison of Shopify, WooCommerce, and Daraz for Pakistani sellers—startup cost, brand ownership, fees, logistics, and dual-channel scaling.",
+    keyTakeaway:
+      "Shopify gives Pakistani brands the fastest launch and cleanest checkout; WooCommerce maximizes customization for WordPress teams; Daraz delivers built-in buyer volume with lower margins. Winning sellers pair marketplace reach with an owned Shopify storefront.",
     category: "E-commerce",
-    author: "Think Hawks Team",
+    author: "Aisha Khan",
+    authorRole: "E-commerce Strategist",
     date: "January 25, 2025",
-    readTime: "14 min read",
-    image: "/blog/ecommerce-platforms.jpg",
+    publishedIso: "2025-01-25",
+    modifiedDate: "December 8, 2026",
+    modifiedIso: "2026-12-08",
+    readTime: "6 min read",
     slug: "shopify-vs-woocommerce-vs-daraz-pakistan",
+    relatedServiceSlug: "ecommerce-growth",
     featured: false,
   },
 ];
@@ -1010,7 +1506,7 @@ export const academyModules = [
   {
     number: "09",
     title: "TikTok Ads",
-    description: "Master TikTok's advertising platform — one of the highest-ROAS channels for e-commerce in 2025.",
+    description: "Master TikTok's advertising platform — one of the highest-ROAS acquisition channels for modern e-commerce.",
     topics: ["TikTok Business Center setup", "TikTok Pixel integration", "Creative formats for e-commerce", "Audience targeting & budget scaling"],
     duration: "Week 6",
   },
@@ -1412,195 +1908,261 @@ export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${MAPS_QUERY}&outpu
 
 // ─── Blog Article Content ─────────────────────────────────────────────────────
 // Keyed by post slug. Section-based so the [slug] page renders consistent layout.
-// NOTE FOR OWNER: these are solid starting drafts — review/expand before launch.
+
+export type BlogTable = {
+  headers: string[];
+  rows: string[][];
+};
 
 export type BlogSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  table?: BlogTable;
 };
 
 export const blogContent: Record<string, BlogSection[]> = {
   "seo-strategies-2025": [
     {
-      heading: "SEO in 2025 is about intent, not keywords",
+      heading: "Why SEO now spans both Google Search and AI answer engines",
       paragraphs: [
-        "Search engines have shifted from matching keywords to understanding intent. Google's AI-driven results reward pages that genuinely answer the question behind a search, not pages that simply repeat a phrase. The agencies and brands winning organic traffic today build content around problems, not around search volume alone.",
+        "Organic visibility is no longer just ten blue links. Google AI Overviews, AI Mode, ChatGPT Search, and Perplexity now synthesize answers directly from well-structured, authoritative web pages. Brands that still chase isolated keywords with thin 300-word pages get filtered out of both classic rankings and AI citations.",
+        "The encouraging reality from Google's own Search Central guidance is that strong technical foundations and people-first clarity power both surfaces at once. When crawlers can parse your HTML cleanly and human buyers get concrete answers immediately, you win twice.",
       ],
     },
     {
-      heading: "The strategies driving organic growth right now",
+      heading: "Core technical SEO priorities to fix first",
+      paragraphs: [
+        "Before publishing new articles, verify that search engines and AI discovery bots (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `Claude-SearchBot`, and `PerplexityBot`) can access and index every revenue page without friction.",
+      ],
       bullets: [
-        "Topic clusters: one in-depth pillar page supported by focused articles that link back to it.",
-        "Search-intent mapping: match every page to informational, commercial, or transactional intent.",
-        "Technical health: fast Core Web Vitals, clean crawlability, and mobile-first rendering.",
-        "Entity & schema markup: help Google understand who you are and what you offer.",
-        "Genuine E-E-A-T signals: real authors, citations, and first-hand experience.",
+        "Server-side rendered HTML: Keep headings, body copy, FAQs, and JSON-LD schema present in initial HTML rather than hidden behind client-only tabs or JavaScript hydration.",
+        "Self-referencing canonicals & clean XML sitemaps: Ensure every indexable URL points to itself and your sitemap uses accurate modification dates rather than identical auto-generated timestamps.",
+        "Core Web Vitals discipline: Target LCP <= 2.5s, INP <= 200ms, and CLS <= 0.1 by compressing images to AVIF/WebP and avoiding layout-shifting animations above the fold.",
+        "Entity & Schema.org graphs: Link Organization/LocalBusiness, Service, Course, BlogPosting, and BreadcrumbList entities using consistent @id references and verified sameAs profiles.",
       ],
     },
     {
-      heading: "Where to start this quarter",
+      heading: "On-page & GEO structure: how to make pages citable",
       paragraphs: [
-        "Audit your top 10 landing pages for intent match and page speed, fix the technical issues first, then build one strong pillar page in your highest-value service area. Consistency beats volume — a few authoritative pages outrank dozens of thin ones.",
+        "AI systems evaluate passages, not just entire domains. Front-loading a direct 40–60 word answer under clear question-style H2 headings, backing claims with specific metrics, and organizing comparisons into HTML tables makes your content far easier to extract and quote accurately.",
+      ],
+      table: {
+        headers: ["Optimization Layer", "Classic Search Impact", "Generative AI (GEO) Impact"],
+        rows: [
+          ["SSR HTML & Clean Canonicals", "Prevents index drops & duplicate dilution", "Readable by non-JS bots like GPTBot & PerplexityBot"],
+          ["Topical Clusters & Fan-Out Coverage", "Builds authority across commercial queries", "Matches multi-query fan-out retrieval in AI Mode"],
+          ["Direct Answer Blocks & Tables", "Improves featured snippet & dwell signals", "High passage extractability for ChatGPT & Perplexity"],
+          ["Named Experts & Real Proof", "Strengthens E-E-A-T trust signals", "Reduces vague summaries and earns source attribution"],
+        ],
+      },
+    },
+    {
+      heading: "Your 90-day execution checklist",
+      bullets: [
+        "Audit title tags and meta descriptions across all core pages so each targets one primary intent without duplicate brand boilerplate.",
+        "Map each core service to a dedicated landing page supported by 2–4 educational guides linked back with descriptive anchor text.",
+        "Optimize Google Business Profile categories, NAP consistency, and local citations if you serve regional markets like Lahore alongside international clients.",
+        "Publish a clean /llms.txt and machine-readable pricing summary so autonomous research tools accurately cite your plans.",
       ],
     },
   ],
   "facebook-ad-funnel-guide": [
     {
-      heading: "Cold traffic doesn't buy on the first click",
+      heading: "Why cold Meta traffic rarely converts on the first impression",
       paragraphs: [
-        "The biggest reason Facebook (Meta) ad budgets get wasted is asking strangers to buy immediately. A funnel warms an audience in stages — awareness, consideration, then conversion — so each ad does one job well.",
+        "Most wasted Facebook and Instagram ad spend comes from running conversion ads straight at cold prospects with generic product photos and expecting immediate purchases or consultation bookings. Cold audiences do not know your brand yet—they scroll past unless the creative hooks a specific problem first.",
+        "A structured full-funnel Meta campaign separates prospecting, trust-building, and closing into distinct jobs so your budget compounds instead of burning out.",
       ],
     },
     {
-      heading: "The three-stage funnel that converts",
+      heading: "The three-stage Meta Ads funnel architecture",
       bullets: [
-        "Top of funnel (TOFU): short video or value content to build awareness and audiences.",
-        "Middle of funnel (MOFU): retarget engagers with social proof, testimonials, and offers.",
-        "Bottom of funnel (BOFU): retarget add-to-carts and site visitors with urgency and guarantees.",
+        "Top of Funnel (TOFU — Demand Creation): Use problem-led Reels, founder explainers, or before-and-after hooks to reach broad or Advantage+ audiences and build cheap engagement pools.",
+        "Middle of Funnel (MOFU — Consideration & Proof): Retarget 30-day video viewers and page engagers with unedited client results, comparison carousels, and customer reviews.",
+        "Bottom of Funnel (BOFU — Conversion): Retarget 7–14 day website visitors and add-to-cart users with clear offers, shipping/COD clarity, or free consultation CTAs.",
       ],
+      table: {
+        headers: ["Funnel Stage", "Audience", "Best Creative Formats", "Primary KPI"],
+        rows: [
+          ["TOFU", "Broad / Interest / Lookalike", "9:16 Reels, UGC hooks, problem callouts", "Thumbstop rate, CTR, cost per landing-page view"],
+          ["MOFU", "Social engagers & video viewers", "Carousels, case study proof, FAQs", "Click-through rate, add-to-cart / lead intent"],
+          ["BOFU", "Site visitors & cart abandoners", "Dynamic product ads, offer reminders, testimonials", "ROAS, Cost Per Acquisition (CPA)"],
+        ],
+      },
     },
     {
-      heading: "Creative and measurement",
+      heading: "Tracking hygiene and weekly creative iteration",
       paragraphs: [
-        "Test 3–5 creatives per stage and let the algorithm find winners before scaling. Track cost per result at each stage rather than only the final sale — that's how you find the exact step where money leaks.",
+        "Before scaling daily spend, pair browser Meta Pixel with server-side Conversions API (CAPI) and deduplicated event IDs so checkout and lead events match accurately across iOS and Android privacy limits. Test 3–5 distinct creative hooks weekly against a control winner, and evaluate performance by blended Marketing Efficiency Ratio alongside platform ROAS.",
       ],
     },
   ],
   "website-conversion-optimization": [
     {
-      heading: "Traffic is worthless if the page doesn't convert",
+      heading: "Why traffic alone cannot fix a leaking website",
       paragraphs: [
-        "Most businesses pour money into ads and SEO while sending visitors to a website that quietly loses them. Small friction points — slow loading, unclear offers, weak calls to action — compound into thousands in lost revenue every month.",
+        "Doubling ad spend or SEO rankings on a website that converts at 0.8% instead of 2.4% wastes two-thirds of every acquisition rupee. Most conversion bottlenecks are not exotic design flaws—they are basic clarity, speed, and trust gaps visible within the first five seconds on mobile.",
       ],
     },
     {
-      heading: "The conversion killers we see most often",
+      heading: "Five conversion leaks we fix most often",
       bullets: [
-        "Slow load times (every extra second drops conversions measurably).",
-        "No clear primary call to action above the fold.",
-        "Vague value proposition — visitors can't tell what you do in 5 seconds.",
-        "Too many form fields and no trust signals near the button.",
-        "Poor mobile experience where the majority of traffic actually lands.",
+        "Delayed above-the-fold rendering: Heavy hero animations starting at opacity 0 or uncompressed banners inflate Largest Contentful Paint past 3 seconds on mobile data.",
+        "Vague hero headlines: Clever slogans that fail to state what you sell, who it is for, and why it matters force visitors to bounce.",
+        "Buried or competing CTAs: Multiple weak links instead of one primary action ('Get Free Consultation' or 'Add to Cart') split visitor attention.",
+        "Friction-heavy forms & checkout: Asking for 10 mandatory fields or hiding shipping/COD details until the final checkout step spikes abandonment.",
+        "Unverifiable proof: Generic praise without named clients, dashboard screenshots, or clear service guarantees fails skeptical buyers.",
       ],
+      table: {
+        headers: ["Diagnostic Signal", "Likely Cause", "High-Leverage Fix"],
+        rows: [
+          ["High mobile bounce (<10s)", "Slow LCP or unclear above-the-fold H1", "Serve immediate SSR text, compress images, clarify value prop"],
+          ["Low form starts", "Too many fields or weak offer framing", "Trim to essential fields and add response-time SLA"],
+          ["High cart abandonment", "Surprise shipping fees or missing COD/JazzCash", "State delivery fees, COD, and payment badges on product page"],
+        ],
+      },
     },
     {
-      heading: "Fix these first",
+      heading: "How to prioritize CRO wins in one week",
       paragraphs: [
-        "Start with speed and clarity: compress images, state your offer in one sentence, and make the main button impossible to miss. Then add proof — reviews, logos, guarantees — right where people decide. These changes routinely lift conversion rates without spending a rupee more on traffic.",
+        "Start by opening your highest-traffic landing page on a mid-range smartphone over 4G. Rewrite the hero headline for concrete specificity, place one unmistakable primary CTA above the fold, move real proof directly beside the form or buy button, and verify GA4 event tracking before running your first A/B test.",
       ],
     },
   ],
   "social-media-guide-small-business": [
     {
-      heading: "You don't need every platform — you need the right one",
+      heading: "Depth on two platforms beats burnout on six",
       paragraphs: [
-        "Small businesses burn out trying to be everywhere. The smarter play is to pick the one or two platforms where your customers already spend time and show up consistently with content that helps or entertains them.",
+        "Small business teams frequently spread thin across Facebook, Instagram, LinkedIn, TikTok, X, and YouTube—publishing recycled graphics twice a month with zero traction. Sustainable social growth comes from choosing the 1–2 channels where your buyers actively research and interact.",
       ],
     },
     {
-      heading: "A simple system that works",
+      heading: "Choosing platforms by business model",
+      table: {
+        headers: ["Business Type", "Primary Platforms", "Highest-Performing Content"],
+        rows: [
+          ["Local Retail & Food (Pakistan)", "Instagram + Facebook + TikTok", "Short Reels, behind-the-scenes, customer unboxings, WhatsApp offers"],
+          ["D2C Skincare & Fashion", "Instagram + TikTok", "UGC try-ons, before/after results, creator tutorials"],
+          ["B2B & Agencies", "LinkedIn + YouTube", "Case study breakdowns, tactical checklists, founder POV posts"],
+        ],
+      },
+    },
+    {
+      heading: "A repeatable weekly content system",
       bullets: [
-        "Choose platforms by audience, not trend (Instagram/Facebook for local B2C, LinkedIn for B2B).",
-        "Batch content weekly so you're not creating under pressure daily.",
-        "Follow a content mix: educate, inspire, entertain, and only then promote.",
-        "Reply to every comment and DM — engagement compounds reach.",
-      ],
-    },
-    {
-      heading: "Measuring what matters",
-      paragraphs: [
-        "Followers are a vanity metric. Track saves, shares, profile visits, and clicks to your site or WhatsApp — those predict real business. Review monthly and double down on the formats that drive action.",
+        "Follow the 40/30/20/10 mix: 40% educational/how-to, 30% proof & client wins, 20% founder/team behind-the-scenes, and 10% direct offers.",
+        "Batch-film 4 short vertical videos in one 90-minute session per month rather than scrambling daily.",
+        "Treat DMs and comments as a sales channel—fast, helpful replies convert profile visitors into WhatsApp or consultation bookings.",
+        "Audit monthly by saves, shares, profile link clicks, and DM inquiries rather than raw likes.",
       ],
     },
   ],
   "google-ads-vs-facebook-ads-2025": [
     {
-      heading: "Two different jobs, not two rivals",
+      heading: "Demand capture vs demand creation",
       paragraphs: [
-        "Google Ads captures existing demand — people actively searching for what you sell. Meta Ads creates demand — interrupting people with an offer they didn't know they wanted. The right choice depends on whether your customers are already looking.",
+        "Comparing Google Ads and Meta (Facebook & Instagram) Ads as direct substitutes misses how buyers behave. Google Search and Shopping capture people who already know they have a problem and are actively looking to buy or hire today. Meta Ads interrupt people mid-scroll to introduce an offer they were not searching for yet.",
       ],
     },
     {
-      heading: "When to choose which",
-      bullets: [
-        "Choose Google Ads when there's clear search demand (services, repairs, urgent needs).",
-        "Choose Meta Ads for visual products, impulse buys, and brand building.",
-        "High-ticket or considered purchases usually need both working together.",
-      ],
+      heading: "Side-by-side comparison for budget planning",
+      table: {
+        headers: ["Dimension", "Google Ads (Search & Shopping)", "Meta Ads (Facebook & Instagram)"],
+        rows: [
+          ["Buyer Intent", "High active intent ('SEO agency Lahore')", "Discovery & passive browsing intent"],
+          ["Best For", "Local services, B2B, urgent needs, Google Shopping", "D2C e-commerce, visual products, impulse/offer funnels"],
+          ["Creative Dependency", "Lower — keyword match & landing page relevance dominate", "Very high — Reels, hooks, and static ads drive CPA"],
+          ["Recommended Starting Spend", "$500–$1,000/month minimum", "$500–$1,000/month minimum"],
+          ["Speed to Data", "Days for high-search categories", "Days, requires creative testing iterations"],
+        ],
+      },
     },
     {
-      heading: "The honest answer",
+      heading: "How to decide—and when to combine both",
       paragraphs: [
-        "If you can only start with one, start where your customers' intent already lives. For most local service businesses that's Google; for most lifestyle and e-commerce brands that's Meta. As budget grows, combining them — search to capture, social to nurture — almost always beats either alone.",
+        "If people already search Google for what you sell (such as dental clinics, Shopify agencies, or B2B software), start with exact- and phrase-match Google Search. If you are launching a new skincare, apparel, or lifestyle brand nobody is searching by name yet, start with Meta Reels and Advantage+ Shopping.",
+        "Once your first channel is profitable, layer the second: use Meta to build demand and Google Search + Shopping to capture branded and high-intent buyers before competitors bid on your category.",
       ],
     },
   ],
   "content-marketing-roi-guide": [
     {
-      heading: "Stop measuring vanity metrics",
+      heading: "Why pageviews alone mislead marketing teams",
       paragraphs: [
-        "Pageviews and likes feel good but rarely correlate with revenue. Content marketing ROI comes from tracking how content moves people toward becoming customers — and from attributing real pipeline to the pieces that earn it.",
+        "A top-of-funnel glossary article can bring 10,000 monthly visits and zero consultations if it attracts students instead of buyers. Content marketing earns budget when it maps directly to commercial problems, moves readers to service or product pages, and gets tracked through to revenue.",
       ],
     },
     {
-      heading: "KPIs that actually predict growth",
+      heading: "The four content KPIs that predict revenue",
       bullets: [
-        "Organic leads and demo/quote requests from content pages.",
-        "Assisted conversions: content viewed on the path to a sale.",
-        "Email signups and the conversion rate of that list over time.",
-        "Keyword rankings for commercial-intent terms.",
+        "Qualified organic leads: Contact form submissions, WhatsApp clicks, or store orders originating on blog or pillar landing pages.",
+        "Assisted conversions in GA4: Prospects who read a comparison guide first and return days later via branded search or direct URL to convert.",
+        "Commercial-intent rankings & AI citations: Visibility for high-value comparison and solution queries in Google Search, AI Overviews, and ChatGPT.",
+        "Newsletter-to-lead conversion rate: Percentage of email subscribers who eventually request an audit or proposal.",
       ],
     },
     {
-      heading: "Build a simple attribution loop",
+      heading: "Setting up lightweight attribution in one afternoon",
       paragraphs: [
-        "Tag your content, connect it to your analytics and CRM, and review which topics generate leads — not just traffic. Reinvest in those topics. Over a few months you'll know your cost per lead from content, which is the number that justifies the budget.",
+        "Link every article to a relevant service page with clear contextual anchors, tag newsletter links with consistent UTM parameters, configure GA4 key events on form submission and WhatsApp/email clicks, and review landing-page pipeline quarterly so budget shifts toward topics that actually close customers.",
       ],
     },
   ],
   "shopify-store-pakistan-guide": [
     {
-      heading: "Launching a profitable Shopify store from Pakistan",
+      heading: "What makes a Pakistani Shopify store profitable",
       paragraphs: [
-        "Shopify makes it realistic for Pakistani entrepreneurs to run a professional online store and sell locally or internationally. Success comes down to choosing the right products, setting up payments correctly, and driving qualified traffic from day one.",
+        "Launching a Shopify store from Pakistan is straightforward technically, but profitability depends on unit economics, reliable COD operations, and mobile speed. With the majority of local shoppers browsing on mid-range smartphones over mobile data, clean themes and fast trust signals matter far more than flashy animations.",
       ],
     },
     {
-      heading: "The setup checklist",
+      heading: "Step-by-step launch checklist for Pakistan",
       bullets: [
-        "Validate a product with real demand and healthy margins before building.",
-        "Set up local payment options (bank transfer, COD workflows) and international gateways where eligible.",
-        "Configure shipping with local couriers (TCS, Leopards) and clear delivery timelines.",
-        "Build trust: clear policies, real photos, reviews, and a responsive WhatsApp channel.",
+        "Validate margins before building: Factor product COGS, packaging, courier COD fees, return-to-origin (RTO) rates, and Meta/TikTok CPA before locking retail prices.",
+        "Configure payments for buyer confidence: Support Cash on Delivery (COD) with order verification alongside JazzCash, EasyPaisa, and card gateways (HBL Pay / 2Checkout)—or Stripe/PayPal for international Shopify Markets.",
+        "Integrate local couriers: Connect TCS, Leopards, or PostEx apps for automated air waybill generation and tracking SMS/WhatsApp updates.",
+        "Optimize product pages for mobile CRO & SEO: Add real product photos, delivery timelines, clear return policies, and descriptive schema-ready product copy.",
       ],
+      table: {
+        headers: ["Market Focus", "Recommended Payments", "Logistics Stack"],
+        rows: [
+          ["Domestic Pakistan", "COD + JazzCash + EasyPaisa + HBL Pay", "TCS, Leopards, PostEx with WhatsApp confirmation"],
+          ["Cross-Border (UK/US/UAE)", "Stripe, PayPal, Shopify Payments (via eligible entity)", "DHL, FedEx, Skynet or 3PL fulfillment"],
+        ],
+      },
     },
     {
-      heading: "Getting your first sales",
+      heading: "From launch week to consistent daily orders",
       paragraphs: [
-        "Don't wait for the store to be perfect. Launch with a focused range, run targeted Meta and Google campaigns, and talk to early buyers to refine the offer. Momentum and feedback in the first weeks matter more than a flawless catalogue.",
+        "Start with a focused catalog of 5–15 high-margin SKUs rather than 200 unvetted products. Launch structured Meta and TikTok creative tests, confirm COD orders quickly via WhatsApp to minimize failed deliveries, and layer Klaviyo email/SMS flows so repeat buyers compound your profit margin.",
       ],
     },
   ],
   "shopify-vs-woocommerce-vs-daraz-pakistan": [
     {
-      heading: "Choosing the right platform for Pakistan",
+      heading: "Choosing the right e-commerce stack in Pakistan",
       paragraphs: [
-        "Each platform serves a different stage and strategy. The best choice depends on how much control you want, your technical comfort, and whether you're building a brand or chasing marketplace traffic.",
+        "Pakistani e-commerce sellers typically choose between building on Shopify, self-hosting WooCommerce on WordPress, or selling through Daraz's marketplace traffic. Each platform trades off speed, margin, and ownership differently.",
       ],
     },
     {
-      heading: "How they compare",
-      bullets: [
-        "Shopify: fastest to launch, fully branded, best for building a long-term store. Monthly fee.",
-        "WooCommerce: maximum control and no platform fee, but needs hosting and maintenance.",
-        "Daraz: instant access to a huge buyer base, but high competition, fees, and no brand ownership.",
-      ],
+      heading: "Platform comparison for Pakistani sellers",
+      table: {
+        headers: ["Factor", "Shopify", "WooCommerce (WordPress)", "Daraz"],
+        rows: [
+          ["Time to Launch", "Fastest (1–3 weeks)", "Moderate (2–5 weeks)", "Fastest for listing only (days)"],
+          ["Brand & Customer Ownership", "100% yours (data, email, pixel)", "100% yours", "Owned by marketplace; limited retargeting"],
+          ["Technical Maintenance", "Managed hosting & security", "Requires hosting, SSL, plugin upkeep", "Handled by Daraz"],
+          ["Margins & Fees", "Monthly subscription + low gateway fees", "Hosting + gateway fees only", "Marketplace commissions & price competition"],
+          ["Best Use Case", "Scaling D2C brands & paid ads", "Content-heavy stores with WordPress teams", "High-volume price-competitive catalog items"],
+        ],
+      },
     },
     {
-      heading: "The strategy most sellers win with",
+      heading: "The dual-channel strategy most winning brands use",
       paragraphs: [
-        "Use Daraz to tap existing demand and move volume, while building a Shopify store to own your brand, customer data, and margins. Many of our clients run both — the marketplace for reach, their own store for profit and loyalty.",
+        "Instead of treating marketplaces and owned stores as an either-or decision, use Daraz (and globally, Amazon, eBay, or Etsy) to capture existing marketplace demand while routing social ads, influencers, and SEO traffic to your own Shopify storefront where you control customer relationships, repeat email revenue, and brand equity.",
       ],
     },
   ],

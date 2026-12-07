@@ -108,15 +108,19 @@ export function TestimonialsSection() {
             {/* Navigation */}
             <div className="flex items-center justify-center gap-4 mt-8">
               <button
+                type="button"
+                aria-label="Previous testimonial"
                 onClick={prev}
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-primary hover:bg-primary/10 transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              {testimonials.map((_, i) => (
+              {testimonials.map((t, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`View testimonial from ${t.name}`}
                   onClick={() => { setIsAutoPlaying(false); setCurrent(i); }}
                   className={`w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     i === current ? "w-6 bg-primary" : "bg-white/25 hover:bg-white/50"
@@ -125,6 +129,8 @@ export function TestimonialsSection() {
               ))}
 
               <button
+                type="button"
+                aria-label="Next testimonial"
                 onClick={next}
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-primary hover:bg-primary/10 transition-all cursor-pointer"
               >

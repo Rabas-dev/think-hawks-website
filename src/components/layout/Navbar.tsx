@@ -87,6 +87,8 @@ export function Navbar() {
                     onMouseLeave={() => setMegaMenuOpen(false)}
                   >
                     <button
+                      type="button"
+                      aria-expanded={megaMenuOpen}
                       className={cn(
                         "flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                         scrolled
@@ -236,6 +238,8 @@ export function Navbar() {
                   />
                 </Link>
                 <button
+                  type="button"
+                  aria-label="Close navigation menu"
                   onClick={() => setMobileOpen(false)}
                   className="p-2 text-[#666666] hover:text-[#222222] cursor-pointer"
                 >

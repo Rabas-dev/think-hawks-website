@@ -4,11 +4,16 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { EcommercePageContent } from "./EcommercePageContent";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildPageMetadata, serviceJsonLd, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "E-commerce Growth | Shopify, Amazon, eBay & Etsy | Think Hawks",
-  description:
-    "Pakistan's leading e-commerce growth agency. We build, manage, and scale Shopify stores plus Amazon, eBay, and Etsy accounts — from local payment integration to international expansion. Get a free consultation.",
+const PAGE_DESCRIPTION =
+  "Pakistan's e-commerce growth agency. We build, manage, and scale Shopify stores plus Amazon, eBay, and Etsy accounts—from JazzCash & EasyPaisa integration to cross-border Stripe sales.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Shopify, Amazon, eBay & Etsy Growth Agency",
+  description: PAGE_DESCRIPTION,
+  path: "/ecommerce",
   keywords: [
     "Shopify development Pakistan",
     "Amazon seller services Pakistan",
@@ -17,21 +22,32 @@ export const metadata: Metadata = {
     "e-commerce agency Pakistan",
     "Shopify experts Lahore",
     "marketplace management Pakistan",
-    "e-commerce growth Pakistan",
     "JazzCash Shopify integration",
-    "online store Pakistan",
   ],
-  openGraph: {
-    title: "E-commerce Growth Solutions | Think Hawks",
-    description:
-      "Build, manage, and scale on Shopify, Amazon, eBay, and Etsy with Pakistan's leading e-commerce growth agency.",
-    type: "website",
-  },
-};
+});
 
 export default function EcommercePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({
+            path: "/ecommerce",
+            name: "E-commerce Growth Solutions — Shopify, Amazon, eBay & Etsy",
+            description: PAGE_DESCRIPTION,
+          }),
+          serviceJsonLd({
+            id: "ecommerce-growth",
+            title: "E-commerce Growth Solutions (Shopify, Amazon, eBay & Etsy)",
+            description: PAGE_DESCRIPTION,
+            category: "E-commerce",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "E-commerce Solutions", path: "/ecommerce" },
+          ]),
+        ]}
+      />
       <Navbar />
       <main>
         <EcommercePageContent />

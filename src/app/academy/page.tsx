@@ -4,34 +4,44 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { AcademyPageContent } from "./AcademyPageContent";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { academyTracks } from "@/lib/data";
+import { academyCoursesJsonLd, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Think Hawks Academy | Shopify, Amazon, eBay & Etsy Courses",
-  description:
-    "Learn to build and grow a profitable e-commerce business from scratch. Separate Shopify, Amazon, eBay, and Etsy programs with mentorship, live projects, and industry certification. Enroll now.",
+const PAGE_DESCRIPTION =
+  "Practical 8-week e-commerce training in Pakistan. Separate hands-on programs for Shopify Mastery, Amazon FBA, eBay Seller, and Etsy Shop—live online and in Lahore with mentorship and certification.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Think Hawks Academy — Shopify, Amazon, eBay & Etsy Courses",
+  description: PAGE_DESCRIPTION,
+  path: "/academy",
   keywords: [
     "Shopify course Pakistan",
-    "Amazon course Pakistan",
     "Amazon FBA training Lahore",
     "eBay course Pakistan",
     "Etsy course Pakistan",
-    "e-commerce course Pakistan",
-    "learn Shopify Lahore",
     "e-commerce training Lahore",
-    "online store course Pakistan",
     "Think Hawks Academy",
   ],
-  openGraph: {
-    title: "Think Hawks Academy | Shopify, Amazon, eBay & Etsy Courses",
-    description:
-      "Pakistan's most practical e-commerce training. Programs for Shopify, Amazon, eBay, and Etsy. Build a real store. Generate real revenue. Earn real certification.",
-    type: "website",
-  },
-};
+});
 
 export default function AcademyPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({
+            path: "/academy",
+            name: "Think Hawks Academy — E-commerce Courses",
+            description: PAGE_DESCRIPTION,
+          }),
+          academyCoursesJsonLd(academyTracks),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Academy", path: "/academy" },
+          ]),
+        ]}
+      />
       <Navbar />
       <main>
         <AcademyPageContent />

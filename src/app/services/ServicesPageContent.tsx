@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   Share2, Search, FileText, Code2, Globe, Layout,
   Palette, Sparkles, Target, MousePointer, Image,
-  TrendingUp, Users, BarChart3, ArrowRight, Check
+  TrendingUp, Users, BarChart3, ArrowRight, Check, Store, ShoppingBag
 } from "lucide-react";
 import { services } from "@/lib/data";
 import { CTASection } from "@/components/home/CTASection";
@@ -14,11 +14,12 @@ import { CTASection } from "@/components/home/CTASection";
 const iconMap: Record<string, React.ElementType> = {
   Share2, Search, FileText, Code2, Globe, Layout,
   Palette, Sparkles, Target, MousePointer, Image,
-  TrendingUp, Users, BarChart3,
+  TrendingUp, Users, BarChart3, Store, ShoppingBag,
 };
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
   "Digital Marketing": { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
+  "E-commerce": { bg: "bg-teal-50", text: "text-teal-700", border: "border-teal-200" },
   "Web Development": { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200" },
   "Creative Services": { bg: "bg-purple-50", text: "text-purple-700", border: "border-purple-200" },
   "Paid Advertising": { bg: "bg-orange-50", text: "text-orange-700", border: "border-orange-200" },
@@ -26,6 +27,7 @@ const categoryColors: Record<string, { bg: string; text: string; border: string 
 
 const iconBgMap: Record<string, string> = {
   "Digital Marketing": "bg-emerald-100 text-emerald-600",
+  "E-commerce": "bg-teal-100 text-teal-700",
   "Web Development": "bg-blue-100 text-blue-600",
   "Creative Services": "bg-purple-100 text-purple-600",
   "Paid Advertising": "bg-orange-100 text-orange-600",

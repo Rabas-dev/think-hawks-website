@@ -28,6 +28,10 @@ export function PricingSection() {
             Monthly
           </span>
           <button
+            type="button"
+            role="switch"
+            aria-checked={isYearly}
+            aria-label="Toggle yearly billing"
             onClick={() => setIsYearly(!isYearly)}
             className={`relative w-14 h-7 rounded-full transition-colors duration-300 cursor-pointer ${
               isYearly ? "gradient-bg" : "bg-gray-200"

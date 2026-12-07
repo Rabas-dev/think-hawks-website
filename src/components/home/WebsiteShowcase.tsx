@@ -138,7 +138,7 @@ function BrowserFrame({
             >
               <ScrollingScreenshot
                 image={current}
-                alt={`${item.name} screen ${screen + 1}`}
+                alt={`${item.name} — ${item.category} project designed and built by Think Hawks`}
                 animate={playing}
                 priority={isActive}
               />

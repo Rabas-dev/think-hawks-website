@@ -7,7 +7,15 @@ import { useInView } from "react-intersection-observer";
 import { Search, ArrowRight, Clock, Calendar, BookOpen } from "lucide-react";
 import { blogPosts } from "@/lib/data";
 
-const allCategories = ["All", "SEO", "Paid Ads", "Social Media", "Web Development", "Content Marketing"];
+const allCategories = [
+  "All",
+  "SEO",
+  "Paid Ads",
+  "Social Media",
+  "Web Development",
+  "Content Marketing",
+  "E-commerce",
+];
 
 const categoryColors: Record<string, string> = {
   "SEO": "bg-emerald-100 text-emerald-700",
@@ -15,6 +23,7 @@ const categoryColors: Record<string, string> = {
   "Social Media": "bg-pink-100 text-pink-700",
   "Web Development": "bg-orange-100 text-orange-700",
   "Content Marketing": "bg-purple-100 text-purple-700",
+  "E-commerce": "bg-teal-100 text-teal-700",
 };
 
 const postBgColors = [

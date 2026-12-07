@@ -46,6 +46,8 @@ function CaseStudyModal({ item, onClose }: { item: CaseStudy; onClose: () => voi
           <div className="relative bg-gradient-to-br from-primary to-primary-dark rounded-t-xl p-8 overflow-hidden">
             <div className="absolute inset-0 bg-black/20" />
             <button
+              type="button"
+              aria-label="Close case study details"
               onClick={onClose}
               className="absolute top-4 right-4 w-9 h-9 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center text-white cursor-pointer transition-colors z-10"
             >

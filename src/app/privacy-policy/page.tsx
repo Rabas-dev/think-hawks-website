@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import { LegalShell } from "@/components/layout/LegalShell";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
     "How Think Hawks collects, uses, and protects the personal information you share with us.",
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalShell
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
+      <LegalShell
       title="Privacy Policy"
       updated="June 2026"
       intro="Think Hawks (“we”, “us”, “our”) respects your privacy. This policy explains what information we collect when you use our website or contact us, how we use it, and the choices you have."
@@ -68,5 +78,6 @@ export default function PrivacyPolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

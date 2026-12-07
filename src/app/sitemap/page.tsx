@@ -4,12 +4,15 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sitemap | Think Hawks",
-  description: "Complete sitemap of the Think Hawks website — all pages, services, and resources in one place.",
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "HTML Sitemap",
+  description:
+    "Complete directory of Think Hawks pages, digital marketing services, e-commerce growth solutions, Academy programs, and blog guides.",
+  path: "/sitemap",
+});
 
 const sections = [
   {
@@ -71,6 +74,12 @@ const sections = [
 export default function SitemapPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Sitemap", path: "/sitemap" },
+        ])}
+      />
       <Navbar />
       <main>
         {/* Hero */}

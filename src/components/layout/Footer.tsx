@@ -128,6 +128,7 @@ export function Footer() {
               <form onSubmit={handleSubscribe} className="flex gap-2 w-full md:w-auto">
                 <input
                   type="email"
+                  aria-label="Email address for newsletter"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
@@ -227,9 +228,9 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
+            <p className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
               Company
-            </h4>
+            </p>
             <ul className="space-y-1">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
@@ -246,9 +247,9 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
+            <p className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
               Services
-            </h4>
+            </p>
             <ul className="space-y-1">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
@@ -265,9 +266,9 @@ export function Footer() {
 
           {/* Academy */}
           <div>
-            <h4 className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
+            <p className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
               Academy
-            </h4>
+            </p>
             <ul className="space-y-1">
               {footerLinks.academy.map((link) => (
                 <li key={link.label}>
@@ -284,9 +285,9 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
+            <p className="font-heading font-semibold text-sm uppercase tracking-widest text-primary mb-5">
               Resources
-            </h4>
+            </p>
             <ul className="space-y-1">
               {footerLinks.resources.map((link) => (
                 <li key={link.label}>

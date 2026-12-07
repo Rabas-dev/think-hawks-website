@@ -7,7 +7,7 @@ import Link from "next/link";
 import {
   Share2, Search, FileText, Code2, Globe, Layout,
   Palette, Sparkles, Target, MousePointer, Image,
-  TrendingUp, Users, BarChart3, ArrowRight
+  TrendingUp, Users, BarChart3, ArrowRight, Store, ShoppingBag
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { services } from "@/lib/data";
@@ -15,11 +15,12 @@ import { services } from "@/lib/data";
 const iconMap: Record<string, React.ElementType> = {
   Share2, Search, FileText, Code2, Globe, Layout,
   Palette, Sparkles, Target, MousePointer, Image,
-  TrendingUp, Users, BarChart3,
+  TrendingUp, Users, BarChart3, Store, ShoppingBag,
 };
 
 const iconBg: Record<string, string> = {
   "Digital Marketing": "bg-emerald-100 text-emerald-600",
+  "E-commerce": "bg-teal-100 text-teal-700",
   "Web Development": "bg-blue-100 text-blue-600",
   "Creative Services": "bg-purple-100 text-purple-600",
   "Paid Advertising": "bg-orange-100 text-orange-600",

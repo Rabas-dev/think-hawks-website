@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import { LegalShell } from "@/components/layout/LegalShell";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
   description:
     "The terms that govern your use of the Think Hawks website and the services we provide.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <LegalShell
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ])}
+      />
+      <LegalShell
       title="Terms of Service"
       updated="June 2026"
       intro="These terms govern your use of the Think Hawks website and any services you engage us to provide. By using our site or working with us, you agree to these terms."
@@ -60,5 +70,6 @@ export default function TermsPage() {
         },
       ]}
     />
+    </>
   );
 }

@@ -223,7 +223,7 @@ export function AboutPageContent() {
                     {member.avatar}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-heading font-bold text-[#222222] truncate">{member.name}</p>
+                    <h3 className="font-heading font-bold text-[#222222] truncate">{member.name}</h3>
                     <p className="text-primary text-xs font-semibold mt-0.5">{member.role}</p>
                   </div>
                   {member.linkedin && member.linkedin !== "#" && (

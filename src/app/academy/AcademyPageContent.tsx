@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Link from "next/link";
 import {
@@ -412,43 +412,44 @@ export function AcademyPageContent() {
           />
 
           <div className="mt-10 space-y-3">
-            {academyModules.map((mod, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.4) }}
-                className={`rounded-xl border overflow-hidden transition-all ${expandedModule === i ? "border-primary/30 shadow-md" : "border-gray-100"}`}
-              >
-                <button
-                  onClick={() => setExpandedModule(expandedModule === i ? null : i)}
-                  className="flex items-center gap-4 w-full text-left p-5 cursor-pointer hover:bg-[#F8FAF8] transition-colors"
+            {academyModules.map((mod, i) => {
+              const isExpanded = expandedModule === i;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.4) }}
+                  className={`rounded-xl border overflow-hidden transition-all ${isExpanded ? "border-primary/30 shadow-md" : "border-gray-100"}`}
                 >
-                  <span className={`font-heading text-2xl font-black leading-none ${expandedModule === i ? "text-primary" : "text-primary/20"}`}>
-                    {mod.number}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-heading font-bold text-[#222222] text-sm">{mod.title}</p>
-                    <p className="text-xs text-[#6B6B6B] mt-0.5 flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" />
-                      {mod.duration}
-                    </p>
-                  </div>
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${expandedModule === i ? "gradient-bg text-white" : "bg-gray-50 text-[#666666]"}`}>
-                    {expandedModule === i ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => setExpandedModule(isExpanded ? null : i)}
+                    className="flex items-center gap-4 w-full text-left p-5 cursor-pointer hover:bg-[#F8FAF8] transition-colors"
+                  >
+                    <span className={`font-heading text-2xl font-black leading-none ${isExpanded ? "text-primary" : "text-primary/20"}`}>
+                      {mod.number}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-heading font-bold text-[#222222] text-sm">{mod.title}</h3>
+                      <p className="text-xs text-[#6B6B6B] mt-0.5 flex items-center gap-1.5">
+                        <Clock className="w-3 h-3" />
+                        {mod.duration}
+                      </p>
+                    </div>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${isExpanded ? "gradient-bg text-white" : "bg-gray-50 text-[#666666]"}`}>
+                      {isExpanded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </div>
+                  </button>
 
-                <AnimatePresence>
-                  {expandedModule === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
+                  <div
+                    className={`grid transition-all duration-300 ease-in-out ${
+                      isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
                       <div className="px-5 pb-5 pt-0">
                         <div className="h-px bg-gray-100 mb-4" />
                         <p className="text-sm text-[#666666] leading-relaxed mb-4">{mod.description}</p>
@@ -461,11 +462,11 @@ export function AcademyPageContent() {
                           ))}
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
           <div className="mt-10 text-center">
@@ -583,42 +584,43 @@ export function AcademyPageContent() {
           />
 
           <div className="mt-10 space-y-3">
-            {academyFaqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: i * 0.06 }}
-                className={`bg-[#F8FAF8] rounded-xl border overflow-hidden transition-all ${openFaq === i ? "border-primary/30" : "border-gray-100"}`}
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="flex items-center justify-between w-full text-left p-5 cursor-pointer"
+            {academyFaqs.map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  className={`bg-[#F8FAF8] rounded-xl border overflow-hidden transition-all ${isOpen ? "border-primary/30" : "border-gray-100"}`}
                 >
-                  <span className="font-heading font-semibold text-[#222222] text-sm pr-4">{faq.question}</span>
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${openFaq === i ? "gradient-bg text-white" : "bg-white text-[#666666]"}`}>
-                    {openFaq === i ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </div>
-                </button>
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    className="flex items-center justify-between w-full text-left p-5 cursor-pointer"
+                  >
+                    <h3 className="font-heading font-semibold text-[#222222] text-sm pr-4">{faq.question}</h3>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all ${isOpen ? "gradient-bg text-white" : "bg-white text-[#666666]"}`}>
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </div>
+                  </button>
+                  <div
+                    className={`grid transition-all duration-300 ease-in-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
                       <div className="px-5 pb-5 pt-0">
                         <div className="h-px bg-gray-200 mb-4" />
                         <p className="text-[#666666] text-sm leading-relaxed">{faq.answer}</p>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
           <div className="mt-10 p-6 bg-primary/5 border border-primary/15 rounded-xl text-center">
